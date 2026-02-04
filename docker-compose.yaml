@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: produto
+      MYSQL_USER: well
+      MYSQL_PASSWORD: 123456
+    ports:
+      - 3306:3306
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - wellapi-network
+
+  well-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wellAPI
+    restart: always
+    environment:
+      DB_HOST: mysql
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - 8080:8080
+    networks:
+      - wellapi-network
+
+networks:
+  wellapi-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
