@@ -1,7 +1,7 @@
-package com.well.teste.service;
+package com.well.cadastros.service;
 
-import com.well.teste.model.Proprietario;
-import com.well.teste.repository.ProprietarioRepository;
+import com.well.cadastros.model.Proprietario;
+import com.well.cadastros.repository.ProprietarioRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 

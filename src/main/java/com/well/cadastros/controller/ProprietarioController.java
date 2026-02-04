@@ -1,8 +1,8 @@
-package com.well.teste.controller;
+package com.well.cadastros.controller;
 
 
-import com.well.teste.model.Proprietario;
-import com.well.teste.repository.ProprietarioRepository;
+import com.well.cadastros.model.Proprietario;
+import com.well.cadastros.repository.ProprietarioRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

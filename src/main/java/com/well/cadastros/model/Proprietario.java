@@ -1,4 +1,4 @@
-package com.well.teste.model;
+package com.well.cadastros.model;
 
 
 import jakarta.persistence.*;

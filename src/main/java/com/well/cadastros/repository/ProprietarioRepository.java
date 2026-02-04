@@ -1,6 +1,6 @@
-package com.well.teste.repository;
+package com.well.cadastros.repository;
 
-import com.well.teste.model.Proprietario;
+import com.well.cadastros.model.Proprietario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
