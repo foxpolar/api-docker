@@ -3,6 +3,9 @@ package com.well.cadastros.service;
 import com.well.cadastros.model.Proprietario;
 import com.well.cadastros.repository.ProprietarioRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+
 
 import java.util.Collection;
 import java.util.List;
@@ -40,6 +43,13 @@ public class ProprietarioService {
     public Proprietario buscarPorId(Long id) {
         return repository.findById(id).orElse(null);
     }
+
+    @Transactional(readOnly = true)
+    public Proprietario buscarPorIdComVeiculos(Long id) {
+        return repository.findByIdComVeiculos(id).orElseThrow();
+    }
+
+
 
 
 

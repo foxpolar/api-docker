@@ -2,31 +2,36 @@ package com.well.cadastros.controller;
 
 
 import com.well.cadastros.dto.ProprietarioDTO;
-
+import com.well.cadastros.dto.VeiculoDTO;
 import com.well.cadastros.model.Proprietario;
+import com.well.cadastros.model.Veiculo;
 import com.well.cadastros.service.ProprietarioService;
+import com.well.cadastros.service.VeiculoService;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-
 @RestController
 @RequestMapping("/proprietarios")
 public class ProprietarioController {
 
-    private final ProprietarioService service;
+    private final ProprietarioService proprietarioService;
+    private final VeiculoService veiculoService;
     private final ModelMapper modelMapper;
 
-    public ProprietarioController(ProprietarioService service, ModelMapper modelMapper) {
-        this.service = service;
+    public ProprietarioController(ProprietarioService proprietarioService,
+                                  VeiculoService veiculoService,
+                                  ModelMapper modelMapper) {
+        this.proprietarioService = proprietarioService;
+        this.veiculoService = veiculoService;
         this.modelMapper = modelMapper;
     }
 
     @GetMapping
     public List<ProprietarioDTO> listar() {
-        return service.listar().stream()
+        return proprietarioService.listar().stream()
                 .map(p -> modelMapper.map(p, ProprietarioDTO.class))
                 .collect(Collectors.toList());
     }
@@ -34,13 +39,13 @@ public class ProprietarioController {
     @PostMapping
     public ProprietarioDTO criar(@RequestBody ProprietarioDTO dto) {
         Proprietario proprietario = modelMapper.map(dto, Proprietario.class);
-        Proprietario salvo = service.salvar(proprietario);
+        Proprietario salvo = proprietarioService.salvar(proprietario);
         return modelMapper.map(salvo, ProprietarioDTO.class);
     }
 
     @GetMapping("/{id}")
     public ProprietarioDTO buscar(@PathVariable Long id) {
-        Proprietario proprietario = service.buscarPorId(id);
+        Proprietario proprietario = proprietarioService.buscarPorId(id);
         return modelMapper.map(proprietario, ProprietarioDTO.class);
     }
 
@@ -48,14 +53,32 @@ public class ProprietarioController {
     public ProprietarioDTO atualizar(@PathVariable Long id, @RequestBody ProprietarioDTO dto) {
         Proprietario proprietario = modelMapper.map(dto, Proprietario.class);
         proprietario.setId(id);
-        Proprietario atualizado = service.salvar(proprietario);
+        Proprietario atualizado = proprietarioService.salvar(proprietario);
         return modelMapper.map(atualizado, ProprietarioDTO.class);
     }
 
     @DeleteMapping("/{id}")
     public void deletar(@PathVariable Long id) {
-        service.deletar(id);
+        proprietarioService.deletar(id);
     }
+
+    // 🚀 Novo endpoint: adicionar veículo a um proprietário
+    @PostMapping("/{id}/veiculos")
+    public VeiculoDTO adicionarVeiculo(@PathVariable Long id, @RequestBody VeiculoDTO dto) {
+        Veiculo veiculo = modelMapper.map(dto, Veiculo.class);
+        Veiculo salvo = veiculoService.salvar(veiculo, id);
+        return modelMapper.map(salvo, VeiculoDTO.class);
+    }
+
+    // 🚀 Listar veículos de um proprietário (com JOIN FETCH)
+    @GetMapping("/{id}/veiculos")
+    public List<VeiculoDTO> listarVeiculos(@PathVariable Long id) {
+        Proprietario proprietario = proprietarioService.buscarPorIdComVeiculos(id);
+        return proprietario.getVeiculos().stream()
+                .map(v -> modelMapper.map(v, VeiculoDTO.class))
+                .collect(Collectors.toList());
+    }
+
 }
 /*
 @RestController
