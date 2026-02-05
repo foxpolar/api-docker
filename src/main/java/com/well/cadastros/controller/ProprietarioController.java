@@ -1,13 +1,63 @@
 package com.well.cadastros.controller;
 
 
+import com.well.cadastros.dto.ProprietarioDTO;
+
 import com.well.cadastros.model.Proprietario;
-import com.well.cadastros.repository.ProprietarioRepository;
-import org.springframework.http.ResponseEntity;
+import com.well.cadastros.service.ProprietarioService;
+import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
+
+@RestController
+@RequestMapping("/proprietarios")
+public class ProprietarioController {
+
+    private final ProprietarioService service;
+    private final ModelMapper modelMapper;
+
+    public ProprietarioController(ProprietarioService service, ModelMapper modelMapper) {
+        this.service = service;
+        this.modelMapper = modelMapper;
+    }
+
+    @GetMapping
+    public List<ProprietarioDTO> listar() {
+        return service.listar().stream()
+                .map(p -> modelMapper.map(p, ProprietarioDTO.class))
+                .collect(Collectors.toList());
+    }
+
+    @PostMapping
+    public ProprietarioDTO criar(@RequestBody ProprietarioDTO dto) {
+        Proprietario proprietario = modelMapper.map(dto, Proprietario.class);
+        Proprietario salvo = service.salvar(proprietario);
+        return modelMapper.map(salvo, ProprietarioDTO.class);
+    }
+
+    @GetMapping("/{id}")
+    public ProprietarioDTO buscar(@PathVariable Long id) {
+        Proprietario proprietario = service.buscarPorId(id);
+        return modelMapper.map(proprietario, ProprietarioDTO.class);
+    }
+
+    @PutMapping("/{id}")
+    public ProprietarioDTO atualizar(@PathVariable Long id, @RequestBody ProprietarioDTO dto) {
+        Proprietario proprietario = modelMapper.map(dto, Proprietario.class);
+        proprietario.setId(id);
+        Proprietario atualizado = service.salvar(proprietario);
+        return modelMapper.map(atualizado, ProprietarioDTO.class);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deletar(@PathVariable Long id) {
+        service.deletar(id);
+    }
+}
+/*
 @RestController
 @RequestMapping("/proprietarios")
 public class ProprietarioController {
@@ -62,4 +112,4 @@ public class ProprietarioController {
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
-}
+}*/

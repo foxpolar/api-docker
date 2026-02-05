@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 
 @NoArgsConstructor
 @Entity
@@ -17,12 +19,12 @@ public class Proprietario {
     private Long id;
 
     private String nome;
-
     private String email;
-
     private String telefone;
 
-    // Getters e Setters
+    @OneToMany(mappedBy = "proprietario", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Veiculo> veiculos;
+
     public Long getId() {
         return id;
     }
@@ -54,4 +56,14 @@ public class Proprietario {
     public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
+
+    public List<Veiculo> getVeiculos() {
+        return veiculos;
+    }
+
+    public void setVeiculos(List<Veiculo> veiculos) {
+        this.veiculos = veiculos;
+    }
 }
+
+

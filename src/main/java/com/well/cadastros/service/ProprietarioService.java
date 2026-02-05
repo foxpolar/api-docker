@@ -3,6 +3,8 @@ package com.well.cadastros.service;
 import com.well.cadastros.model.Proprietario;
 import com.well.cadastros.repository.ProprietarioRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.Collection;
 import java.util.List;
 
 @Service
@@ -25,4 +27,20 @@ public class ProprietarioService {
     public Proprietario buscarPorEmail(String email) {
         return repository.findByEmail(email);
     }
+
+    public void deletar(Long id) {
+        repository.deleteById(id);
+    }
+
+
+    public List<Proprietario> listar() {
+        return repository.findAll();
+    }
+
+    public Proprietario buscarPorId(Long id) {
+        return repository.findById(id).orElse(null);
+    }
+
+
+
 }
